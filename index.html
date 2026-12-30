@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#dfe9c4" />
+    <script>
+      // 필수 파일(스크립트·스타일)을 못 받으면 빈 화면 대신 재시도를 안내한다. 그 파일들 없이도 보이게 여기에 직접 쓴다.
+      (function () {
+        var ready = false, slow = null
+        function show() {
+          var box = document.createElement('div')
+          box.id = 'load-error'
+          box.setAttribute('role', 'alert')
+          box.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:#e6eecb;color:#4b3426;font:600 17px/1.6 system-ui,sans-serif'
+          box.innerHTML = '<p style="margin:0 0 16px">게임을 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 시도해 주세요.</p><button type="button" style="min-height:48px;padding:0 28px;border:0;border-radius:24px;background:#c4573b;color:#fff;font:inherit">다시 시도</button>'
+          box.lastChild.onclick = function () { location.reload() }
+          document.documentElement.appendChild(box)
+          return box
+        }
+        var failed = false
+        addEventListener('error', function (e) {
+          var t = e.target
+          var file = t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel === 'stylesheet'))
+          if (failed || !(file || (t === window && !ready))) return
+          failed = true
+          if (!slow) slow = show()
+        }, true)
+        setTimeout(function () { if (!ready && !slow) slow = show() }, 15000)
+        // 늦게라도 시작되면 안내를 치운다.
+        addEventListener('game-ready', function () {
+          ready = true
+          if (slow && !failed) slow.remove()
+        })
+      })()
+    </script>
+    <link rel="preload" as="image" href="./garden.webp" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23e8785a'/><g fill='%23fff6e0'><ellipse cx='16' cy='20.5' rx='6.5' ry='5.5'/><circle cx='8' cy='14' r='2.8'/><circle cx='13' cy='9.5' r='2.8'/><circle cx='19' cy='9.5' r='2.8'/><circle cx='24' cy='14' r='2.8'/></g></svg>" />
+    <title>숨은 동물 정원</title>
+    <script type="module" crossorigin src="./assets/index-IR-SDhr7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BMJ27zr5.css">
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="flower" viewBox="0 0 28 28">
+        <g class="petals">
+          <circle cx="14" cy="7.4" r="5" /><circle cx="20.3" cy="12" r="5" /><circle cx="17.9" cy="19.3" r="5" />
+          <circle cx="10.1" cy="19.3" r="5" /><circle cx="7.7" cy="12" r="5" />
+        </g>
+        <circle class="heart" cx="14" cy="14" r="4" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 14">
+        <path d="M3 11 12 3l9 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </svg>
+    <main id="app">
+      <header id="hud">
+        <div id="score"><b id="percent">0%</b><span>목표 70%</span></div>
+        <div id="lives" role="img"></div>
+        <button id="pause" type="button" aria-label="일시정지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="2.2" /><rect x="13.5" y="5" width="4.5" height="14" rx="2.2" /></svg>
+        </button>
+      </header>
+      <canvas id="board" role="img" aria-label="게임판"></canvas>
+      <section id="control">
+        <div id="pad">
+          <div id="idle">
+            <svg class="up"><use href="#chevron" /></svg>
+            <svg class="left"><use href="#chevron" /></svg>
+            <span>여기를 밀어서 이동</span>
+            <svg class="right"><use href="#chevron" /></svg>
+            <svg class="down"><use href="#chevron" /></svg>
+          </div>
+          <div id="ring"><div id="arrow"><svg><use href="#chevron" /></svg></div></div>
+          <div id="knob"></div>
+          <p id="tip" role="status"></p>
+        </div>
+        <div id="panel">
+          <h1 id="title"></h1>
+          <p id="message"></p>
+          <div id="actions">
+            <button id="main" type="button"></button>
+            <button id="again" type="button">다시 하기</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
