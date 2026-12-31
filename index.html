@@ -37,8 +37,8 @@
     <link rel="preload" as="image" href="./cat/garden.webp" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23e8785a'/><g fill='%23fff6e0'><ellipse cx='16' cy='20.5' rx='6.5' ry='5.5'/><circle cx='8' cy='14' r='2.8'/><circle cx='13' cy='9.5' r='2.8'/><circle cx='19' cy='9.5' r='2.8'/><circle cx='24' cy='14' r='2.8'/></g></svg>" />
     <title>숨은 동물 정원</title>
-    <script type="module" crossorigin src="./assets/index-2fWFV6U3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C99o71RI.css">
+    <script type="module" crossorigin src="./assets/index-B1LtVAnN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSJvbPs-.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -55,6 +55,7 @@
       <header id="hud">
         <div id="score">
           <div id="fill"></div>
+          <i id="number" role="img"></i>
           <b id="percent">0%</b><span id="target"></span>
         </div>
         <div id="lives" role="img"></div>
@@ -72,10 +73,55 @@
         <h1 id="title"></h1>
         <p id="message"></p>
         <div id="actions">
+          <button id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 1 2 4.7M5 18.5v-4h4" /></svg>다시</button>
           <button id="main" type="button"></button>
-          <button id="again" type="button">다시 하기</button>
+          <button id="leave" type="button"></button>
         </div>
       </div>
+      <div id="stamp" aria-hidden="true" hidden></div>
+
+      <section id="home" class="screen">
+        <img class="scene" alt="" />
+        <canvas class="cast" aria-hidden="true"></canvas>
+        <h1 id="logo"><span>숨은 동물 정원</span></h1>
+        <div class="foot">
+          <button id="start" class="big" type="button"></button>
+          <div class="pair">
+            <button id="to-map" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.3a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z" /></svg>스테이지</button>
+            <button id="to-album" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13" /></svg>동물 도감</button>
+          </div>
+          <p id="note"></p>
+        </div>
+      </section>
+
+      <section id="map" class="screen" hidden>
+        <header class="bar"><button class="back" type="button" aria-label="처음으로"></button><h2>정원 산책길</h2><span></span></header>
+        <div class="window"><div id="trail"></div></div>
+      </section>
+
+      <section id="album" class="screen" hidden>
+        <header class="bar"><button class="back" type="button" aria-label="처음으로"></button><h2>동물 도감</h2><span id="count"></span></header>
+        <div id="cards"></div>
+      </section>
+
+      <section id="friend" class="screen" hidden>
+        <img class="scene" alt="" />
+        <canvas class="cast" aria-hidden="true"></canvas>
+        <header class="bar"><button class="back" type="button" aria-label="도감으로"></button><h2></h2><span></span></header>
+        <div class="foot"><p id="about"></p></div>
+      </section>
+
+      <section id="finale" class="screen" hidden>
+        <img class="scene" alt="" />
+        <canvas class="cast" aria-hidden="true"></canvas>
+        <div id="petals" aria-hidden="true"></div>
+        <div id="medal"></div>
+        <h2 id="thanks">열 마리 친구를 모두 찾았어요!</h2>
+        <div class="foot">
+          <button id="to-friends" class="big" type="button">동물 도감 보기</button>
+          <button id="to-home" class="plain" type="button">처음으로</button>
+        </div>
+      </section>
     </main>
   </body>
 </html>
